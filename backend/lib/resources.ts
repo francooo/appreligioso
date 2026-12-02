@@ -5,7 +5,7 @@ import { sql } from "./db.js";
 // todas as consultas filtram por user_id, então ninguém lê ou altera dados de outra pessoa.
 
 export const TRADITIONS = ["catolica", "evangelica", "espirita", "judaica", "islamica", "budista", "livre"];
-const SAVED_TYPES = ["passagem", "oracao", "reflexao", "plano"];
+const SAVED_TYPES = ["passagem", "oracao", "reflexao", "plano", "templo"];
 const MOODS = ["Em paz", "Grata", "Cansada", "Esperançosa"];
 
 export type Ctx = { user: User; request: Request; id?: string };
