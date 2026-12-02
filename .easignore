@@ -1,0 +1,28 @@
+# Arquivos fora do pacote enviado ao EAS Build (substitui o .gitignore para o EAS).
+# Sem isto o pacote passava de 10 GB por causa de backend/data (limite do EAS: 2 GB).
+
+# Mesmas regras do .gitignore da raiz
+node_modules/
+.env
+.env.local
+.expo/
+dist/
+web-build/
+*.log
+
+# Mesmas regras do app/.gitignore
+app/.expo/
+app/dist/
+app/web-build/
+app/expo-env.d.ts
+app/.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+app/public/maplibre-gl-worker.mjs
+
+# O build do celular não usa o backend: fica todo de fora (inclui os 11 GB de backend/data)
+backend/

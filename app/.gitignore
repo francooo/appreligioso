@@ -39,3 +39,6 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Worker do maplibre-gl copiado no postinstall
+public/maplibre-gl-worker.mjs

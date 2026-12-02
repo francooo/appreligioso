@@ -7,7 +7,7 @@ import { Methods, notFound, param } from "./resources.js";
 //   GET /api/temples/states?religion=                       -> { states: [{ uf, sigla, name, count }] }
 //   GET /api/temples/cities?uf=SP&religion=                 -> { cities: [{ code, name, count }] }
 //   GET /api/temples/list?uf=&city=&religion=&q=&page=      -> { temples, nextPage }
-//   GET /api/temples/map?bbox=w,s,e,n&zoom=&religion=       -> { clusters } ou { points }
+//   GET /api/temples/map?bbox=w,s,e,n&zoom=&religion=&uf=&city= -> { clusters } ou { points }
 //   GET /api/temples/bounds?uf=&city=                       -> { bounds: [w, s, e, n] }
 //   GET /api/temples/item?id=                               -> { temple }
 
@@ -135,6 +135,8 @@ const ACTIONS: Record<string, Methods> = {
       const [w, s, e, n] = bbox;
       const zoom = Math.min(Math.max(intParam(request, "zoom") ?? 4, 0), 20);
       const religion = religionParam(request);
+      const uf = ufParam(request);
+      const city = intParam(request, "city");
 
       if (zoom < CLUSTER_BELOW_ZOOM) {
         // Agrupa numa grade proporcional ao zoom (~60 px por célula)
@@ -145,6 +147,7 @@ const ACTIONS: Record<string, Methods> = {
           FROM temples
           WHERE lat IS NOT NULL AND point(lng, lat) <@ box(point(${w}, ${s}), point(${e}, ${n}))
             AND (${religion}::smallint IS NULL OR religion = ${religion})
+            AND (${uf}::smallint IS NULL OR uf = ${uf}) AND (${city}::int IS NULL OR municipality = ${city})
           GROUP BY floor(lng / ${cell}), floor(lat / ${cell})`;
         return { clusters };
       }
@@ -153,6 +156,7 @@ const ACTIONS: Record<string, Methods> = {
         SELECT id, uf, religion, name, lat, lng FROM temples
         WHERE lat IS NOT NULL AND point(lng, lat) <@ box(point(${w}, ${s}), point(${e}, ${n}))
           AND (${religion}::smallint IS NULL OR religion = ${religion})
+          AND (${uf}::smallint IS NULL OR uf = ${uf}) AND (${city}::int IS NULL OR municipality = ${city})
         LIMIT ${MAX_POINTS + 1}`) as Row[];
       return { points: rows.slice(0, MAX_POINTS).map(present), truncated: rows.length > MAX_POINTS };
     },

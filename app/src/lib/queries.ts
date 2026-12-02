@@ -358,20 +358,20 @@ export function useTempleList(f: TempleFilter) {
 
 export type MapView = { bbox: [number, number, number, number]; zoom: number };
 
-/** Agrupamentos (zoom baixo) ou pontos (zoom alto) da área visível do mapa. */
-export function useTempleMap(view: MapView | null, religion: string) {
+/** Templos da área visível do mapa, só do estado (e cidade) escolhidos: agrupamentos de longe, pontos de perto. */
+export function useTempleMap(view: MapView | null, f: Pick<TempleFilter, 'uf' | 'city' | 'religion'>) {
   const api = useApi();
   // Arredonda a área para reaproveitar o cache entre pequenos movimentos do mapa.
   const r = (n: number) => Math.round(n * 100) / 100;
   const bbox = view?.bbox.map(r).join(',');
   const zoom = view ? Math.floor(view.zoom) : 0;
   return useQuery({
-    queryKey: ['temples', 'map', bbox, zoom, religion],
+    queryKey: ['temples', 'map', bbox, zoom, f.uf, f.city, f.religion],
     queryFn: () =>
       api<{ clusters?: TempleCluster[]; points?: TemplePoint[]; truncated?: boolean }>(
-        `/api/temples/map?${templeQuery({ bbox, zoom, religion })}`
+        `/api/temples/map?${templeQuery({ bbox, zoom, religion: f.religion, uf: f.uf, city: f.city })}`
       ),
-    enabled: !!view,
+    enabled: !!view && !!f.uf,
     placeholderData: keepPreviousData,
     staleTime: 60 * 60_000,
   });
