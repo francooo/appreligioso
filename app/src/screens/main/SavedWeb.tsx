@@ -14,6 +14,7 @@ const FILTERS = [
   { key: 'oracao', label: 'Orações' },
   { key: 'reflexao', label: 'Reflexões' },
   { key: 'plano', label: 'Planos' },
+  { key: 'templo', label: 'Templos' },
 ] as const;
 
 const TYPE_LABEL: Record<SavedType, string> = {
@@ -21,6 +22,7 @@ const TYPE_LABEL: Record<SavedType, string> = {
   oracao: 'Oração',
   reflexao: 'Reflexão',
   plano: 'Plano',
+  templo: 'Templo',
 };
 
 const TYPE_HREF: Record<SavedType, string> = {
@@ -28,6 +30,7 @@ const TYPE_HREF: Record<SavedType, string> = {
   oracao: '/orar/oracoes',
   reflexao: '/leituras/palavra',
   plano: '/leituras/planos',
+  templo: '/templos/lista',
 };
 
 // W15 · Perfil — Salvos

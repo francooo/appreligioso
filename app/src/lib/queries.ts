@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '../context/AuthContext';
 import { TEXTS_PREFIX, isPlanProgress } from '../content/plans';
 import { DEFAULT_TRADITION, TRADITIONS, TraditionKey, getTradition } from '../content/traditions';
@@ -14,6 +14,11 @@ import {
   Reminder,
   SavedItem,
   SavedType,
+  Temple,
+  TempleCity,
+  TempleCluster,
+  TemplePoint,
+  TempleState,
   User,
   request,
 } from './api';
@@ -302,5 +307,95 @@ export function useAiDiario() {
   const api = useApi();
   return useMutation({
     mutationFn: (v: { items: string[]; mood?: string | null }) => api<AiReply>('/api/ai/diario', json('POST', v)),
+  });
+}
+
+// ---------- templos religiosos ----------
+export type TempleFilter = { uf: string | null; city: number | null; religion: string; q: string };
+
+const templeQuery = (f: Partial<TempleFilter> & Record<string, unknown>) => {
+  const p = new URLSearchParams();
+  for (const [k, v] of Object.entries(f)) if (v !== null && v !== undefined && v !== '' && v !== 'todas') p.set(k, String(v));
+  return p.toString();
+};
+
+export function useTempleStates(religion: string) {
+  const api = useApi();
+  return useQuery({
+    queryKey: ['temples', 'states', religion],
+    queryFn: () => api<{ states: TempleState[] }>(`/api/temples/states?${templeQuery({ religion })}`),
+    select: (d) => d.states,
+    staleTime: 60 * 60_000,
+  });
+}
+
+export function useTempleCities(uf: string | null, religion: string) {
+  const api = useApi();
+  return useQuery({
+    queryKey: ['temples', 'cities', uf, religion],
+    queryFn: () => api<{ cities: TempleCity[] }>(`/api/temples/cities?${templeQuery({ uf, religion })}`),
+    select: (d) => d.cities,
+    enabled: !!uf,
+    staleTime: 60 * 60_000,
+  });
+}
+
+export function useTempleList(f: TempleFilter) {
+  const api = useApi();
+  const q = f.q.trim();
+  return useInfiniteQuery({
+    queryKey: ['temples', 'list', f.uf, f.city, f.religion, q],
+    queryFn: ({ pageParam }) =>
+      api<{ temples: Temple[]; nextPage: number | null }>(
+        `/api/temples/list?${templeQuery({ uf: f.uf, city: f.city, religion: f.religion, q, page: pageParam })}`
+      ),
+    initialPageParam: 0,
+    getNextPageParam: (last) => last.nextPage,
+    enabled: !!f.uf || q.length >= 3,
+    staleTime: 60 * 60_000,
+  });
+}
+
+export type MapView = { bbox: [number, number, number, number]; zoom: number };
+
+/** Agrupamentos (zoom baixo) ou pontos (zoom alto) da área visível do mapa. */
+export function useTempleMap(view: MapView | null, religion: string) {
+  const api = useApi();
+  // Arredonda a área para reaproveitar o cache entre pequenos movimentos do mapa.
+  const r = (n: number) => Math.round(n * 100) / 100;
+  const bbox = view?.bbox.map(r).join(',');
+  const zoom = view ? Math.floor(view.zoom) : 0;
+  return useQuery({
+    queryKey: ['temples', 'map', bbox, zoom, religion],
+    queryFn: () =>
+      api<{ clusters?: TempleCluster[]; points?: TemplePoint[]; truncated?: boolean }>(
+        `/api/temples/map?${templeQuery({ bbox, zoom, religion })}`
+      ),
+    enabled: !!view,
+    placeholderData: keepPreviousData,
+    staleTime: 60 * 60_000,
+  });
+}
+
+export function useTemple(id: number | null) {
+  const api = useApi();
+  return useQuery({
+    queryKey: ['temples', 'item', id],
+    queryFn: () => api<{ temple: Temple }>(`/api/temples/item?id=${id}`),
+    select: (d) => d.temple,
+    enabled: !!id,
+    staleTime: 60 * 60_000,
+  });
+}
+
+/** Limites [w, s, e, n] do estado/cidade escolhidos (Brasil sem filtro), para enquadrar o mapa. */
+export function useTempleBounds(uf: string | null, city: number | null) {
+  const api = useApi();
+  return useQuery({
+    queryKey: ['temples', 'bounds', uf, city],
+    queryFn: () =>
+      api<{ bounds: [number, number, number, number] | null }>(`/api/temples/bounds?${templeQuery({ uf, city })}`),
+    select: (d) => d.bounds,
+    staleTime: Infinity,
   });
 }

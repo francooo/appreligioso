@@ -31,6 +31,14 @@ export const SECTIONS: Section[] = [
     ],
   },
   {
+    href: '/templos',
+    label: 'Templos',
+    subs: [
+      { href: '/templos', label: 'Mapa' },
+      { href: '/templos/lista', label: 'Lista' },
+    ],
+  },
+  {
     href: '/diario',
     label: 'Diário',
     subs: [

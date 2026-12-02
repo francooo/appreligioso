@@ -12,6 +12,7 @@ const ICONS: Record<string, [IconName, IconName]> = {
   '/': ['home-outline', 'home'],
   '/leituras': ['book-outline', 'book'],
   '/orar': ['sunny-outline', 'sunny'],
+  '/templos': ['location-outline', 'location'],
   '/diario': ['create-outline', 'create'],
   '/perfil': ['person-outline', 'person'],
 };
