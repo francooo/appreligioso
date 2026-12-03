@@ -4,7 +4,7 @@
     "slot": 0,
     "slug": "pai-nosso",
     "title": "Pai-Nosso",
-    "reviewed": false,
+    "reviewed": true,
     "source": "Texto litúrgico em uso no Brasil (CNBB)",
     "body": "Pai nosso, que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade, assim na terra como no céu.\nO pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal.\nAmém."
   },
@@ -13,7 +13,7 @@
     "slot": 1,
     "slug": "ave-maria",
     "title": "Ave-Maria",
-    "reviewed": false,
+    "reviewed": true,
     "source": "Oração tradicional católica",
     "body": "Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus.\nSanta Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora de nossa morte.\nAmém."
   },
@@ -23,15 +23,15 @@
     "slug": "santo-terco",
     "title": "Santo Terço",
     "reviewed": false,
-    "source": "",
-    "body": ""
+    "source": "Roteiro guiado do Santo Terço (estrutura tradicional), aguardando revisão",
+    "body": "Faça o sinal da cruz: em nome do Pai, do Filho e do Espírito Santo. Amém.\n\nSegurando o crucifixo, reze o Creio.\n\nNa primeira conta, reze um Pai-Nosso.\n\nNas três contas seguintes, reze três Ave-Marias, pedindo o aumento da fé, da esperança e da caridade.\n\nReze o Glória ao Pai.\n\nAgora, anuncie o primeiro mistério do dia e, por um instante, contemple essa cena da vida de Jesus e de Maria.\n\nNa conta grande, reze um Pai-Nosso.\n\nNas dez contas pequenas, reze dez Ave-Marias, sem pressa, meditando o mistério.\n\nTermine a dezena com o Glória ao Pai e a oração de Fátima: Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem.\n\nFaça o mesmo nos outros quatro mistérios: anuncie o mistério, reze um Pai-Nosso, dez Ave-Marias, o Glória ao Pai e a oração de Fátima.\n\nOs mistérios gozosos são rezados na segunda-feira e no sábado; os dolorosos, na terça e na sexta; os gloriosos, na quarta e no domingo; os luminosos, na quinta-feira.\n\nAo final das cinco dezenas, reze a Salve Rainha.\n\nFaça o sinal da cruz e agradeça por este tempo de oração ao lado de Maria."
   },
   {
     "tradition": "catolica",
     "slot": 3,
     "slug": "salve-rainha",
     "title": "Salve Rainha",
-    "reviewed": false,
+    "reviewed": true,
     "source": "Oração tradicional católica",
     "body": "Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve!\nA vós bradamos, os degredados filhos de Eva; a vós suspiramos, gemendo e chorando neste vale de lágrimas.\nEia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei; e depois deste desterro, mostrai-nos Jesus, bendito fruto do vosso ventre.\nÓ clemente, ó piedosa, ó doce sempre Virgem Maria.\nRogai por nós, santa Mãe de Deus, para que sejamos dignos das promessas de Cristo.\nAmém."
   },
@@ -59,8 +59,8 @@
     "slug": "oracao-de-gratidao",
     "title": "Oração de gratidão",
     "reviewed": false,
-    "source": "",
-    "body": ""
+    "source": "Oração escrita com IA (Groq), aguardando revisão",
+    "body": "Pai Celestial, agradeço-Te por este novo dia que nos concedeste.\nObrigado pelo ar que respiro, pela luz que ilumina nossos caminhos e pelas bênçãos que derramas sobre nós.\nSou grato pelo amor da família, pelos amigos que nos apoiam e pelas palavras de conforto que recebemos.\nAgradeço pela Tua graça que nos sustenta mesmo nas dificuldades, e pela esperança que renasce a cada manhã.\nSenhor, reconheço que tudo vem de Ti, e Te louvo por Tua fidelidade que nunca falha.\nObrigado pelos momentos de paz, pelos sorrisos que surgem inesperados e pelos pequenos milagres que vemos ao nosso redor.\nLouvo-Te por nos ensinar a confiar, por nos guiar com Tua mão e por nos proteger em cada passo.\nQue o nosso coração permaneça sempre cheio de gratidão, e que possamos refletir o Teu amor a todos que encontrarmos.\nEm nome de Jesus, rendemos graças a Ti, nosso Deus e Salvador. Amém."
   },
   {
     "tradition": "evangelica",
@@ -68,8 +68,8 @@
     "slug": "oracao-pela-familia",
     "title": "Oração pela família",
     "reviewed": false,
-    "source": "",
-    "body": ""
+    "source": "Oração escrita com IA (Groq), aguardando revisão",
+    "body": "Pai Celestial, agradecemos por nos reunir como família sob o Teu amor.\nPedimos que a Tua paz habite em cada coração, que a Tua luz guie nossos passos.\nQue a Tua palavra seja a base firme de nossos laços, e que a verdade de Cristo nos una.\n\nSenhor, protege cada membro da família: os pais, os filhos, os avós, os irmãos.\nLivra-nos de todo perigo, de todo mal-entendido e de todo orgulho.\nDá-nos paciência para ouvir, mansidão para perdoar e força para servir.\n\nQue o Espírito Santo nos conceda sabedoria nas decisões, e que o Teu amor nos faça reflexo da Tua graça.\nAjuda-nos a crescer juntos na fé, a caminhar lado a lado na esperança, e a celebrar a vida que Tu nos deste.\n\nAbençoa nosso lar, que ele seja refúgio de descanso, de alegria e de oração.\nQue a Tua presença seja constante, e que possamos sempre dizer: “Tudo posso naquele que me fortalece”.\nEm nome de Jesus, Amém."
   },
   {
     "tradition": "espirita",
@@ -85,7 +85,7 @@
     "slot": 1,
     "slug": "pai-nosso",
     "title": "Pai-Nosso",
-    "reviewed": false,
+    "reviewed": true,
     "source": "Oração do Senhor (Mateus 6:9-13), forma tradicional",
     "body": "Pai nosso, que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade, assim na terra como no céu.\nO pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal.\nAmém."
   },
@@ -95,8 +95,8 @@
     "slug": "prece-pelos-enfermos",
     "title": "Prece pelos enfermos",
     "reviewed": false,
-    "source": "",
-    "body": ""
+    "source": "Oração escrita com IA (Groq), aguardando revisão",
+    "body": "Senhor, que és a Luz que ilumina os corações, dirigimos a Ti nosso pedido em amor e humildade.\nPedimos que a Tua presença se faça sentir junto daqueles que sofrem com a doença.\nQue a energia da Tua bondade penetre cada célula, trazendo alívio, conforto e esperança.\nConceda aos enfermos a força interior para enfrentar o momento, e que a fé renove seus espíritos.\nQue os médicos, enfermeiros e cuidadores sejam guiados pela Tua sabedoria, atuando com dedicação e compaixão.\nAcolhe, Senhor, as famílias que acompanham, aliviando a ansiedade e trazendo serenidade ao lar.\nQue a luz do entendimento espiritual ilumine os caminhos da cura, e que a paz interior se faça presente em cada coração.\nAgradecemos pela oportunidade de servir, pela força que nos concedeste e pela certeza de que a vida continua em evolução.\nQue a nossa prece alcance os céus e traga a benção de saúde, esperança e amor para todos os que precisam.\nAmém."
   },
   {
     "tradition": "espirita",
@@ -104,8 +104,8 @@
     "slug": "prece-de-agradecimento",
     "title": "Prece de agradecimento",
     "reviewed": false,
-    "source": "",
-    "body": ""
+    "source": "Oração escrita com IA (Groq), aguardando revisão",
+    "body": "Senhor Deus, fonte infinita de amor e luz, agradeço por cada dia que me concedeste.\nAgradeço pelas bênçãos que chegam suavemente, pelos ensinamentos que me guiam e pelas oportunidades de crescer.\nObrigado pela família, pelos amigos, pelos mestres que iluminam meu caminho.\nAgradeço pela saúde que me permite servir e pela força que me sustenta nos momentos de fraqueza.\nSou grato pelas lições que a vida traz, mesmo quando são difíceis, pois sei que são oportunidades de aprimoramento.\nAgradeço pelos pequenos milagres do cotidiano, pelo nascer do sol, pelo canto dos pássaros, pela brisa que acalma o espírito.\nObrigado por me lembrar que somos todos irmãos, filhos da mesma luz, e que cada gesto de bondade reverbera no universo.\nPeço que eu continue cultivando a gratidão no coração, espalhando amor e compreensão.\nQue a luz divina ilumine meus passos e que eu possa servir ao próximo com humildade e alegria.\nAmém."
   },
   {
     "tradition": "judaica",
@@ -167,8 +167,8 @@
     "slug": "dua-da-manha",
     "title": "Duá da manhã",
     "reviewed": false,
-    "source": "",
-    "body": ""
+    "source": "Oração escrita com IA (Groq), aguardando revisão",
+    "body": "Ó Allah, neste novo amanhecer, elevo minha voz a Ti, Senhor dos céus e da terra.\nAgradeço por me conceder a vida, a saúde e a luz que desponta no horizonte.\nPeço que a Tua misericórdia se derrame sobre mim e sobre todos os meus entes queridos.\nGuia meus passos, ilumina meu coração, para que eu siga o caminho da retidão.\nAfasta de mim as sombras da dúvida e do desânimo, e fortalece minha fé.\nConcede-me sabedoria para cumprir minhas obrigações e paciência para enfrentar as provas.\nProtege minha família, meus amigos e toda a comunidade muçulmana.\nQue a Tua paz preencha cada lar, e que a justiça reine em todas as nações.\nAjuda-me a ser fonte de bondade, compaixão e generosidade.\nPerdoa meus erros, aceita minhas boas ações e me torna digno do Teu amor.\nQue este dia seja repleto de bênçãos, de trabalho honesto e de gratidão.\nÓ Allah, aceita esta súplica, pois Tu és o mais Compassivo, o Mais Misericordioso.\nAmém."
   },
   {
     "tradition": "islamica",
@@ -176,8 +176,8 @@
     "slug": "dua-antes-de-dormir",
     "title": "Duá antes de dormir",
     "reviewed": false,
-    "source": "",
-    "body": ""
+    "source": "Oração escrita com IA (Groq), aguardando revisão",
+    "body": "Ó Allah, ao findar deste dia, entrego-Te minha jornada e minhas ações.\nPerdoa-me pelos erros cometidos, pelas palavras impensadas e pelos pensamentos que se afastaram de Ti.\nAgradeço-Te pelas bênçãos recebidas, pela saúde, pela família, pelos amigos e pelos momentos de paz.\n\nProtege, Senhor, minha casa, meus entes queridos e todos os que necessitam de amparo.\nGuia os meus sonhos para que sejam luz que ilumine o coração, e afasta de mim toda ansiedade e temor.\n\nConcede-nos um sono tranquilo, renovador, que nos prepare para o novo amanhecer.\nQue a Tua misericórdia nos envolva, que a Tua sabedoria nos inspire e que a Tua paz nos acompanhe.\n\nÓ Criador, fortalece a minha fé, aumenta a minha gratidão e mantém-me firme no caminho da retidão.\nQue eu desperte amanhã com o coração cheio de esperança, pronto para servir-Te e para praticar o bem.\n\nAmém."
   },
   {
     "tradition": "budista",
@@ -212,8 +212,8 @@
     "slug": "dedicacao-de-merito",
     "title": "Dedicação de mérito",
     "reviewed": false,
-    "source": "",
-    "body": ""
+    "source": "Oração escrita com IA (Groq), aguardando revisão",
+    "body": "Que a luz da compaixão se espalhe a partir do nosso coração.\nQue cada pensamento gentil seja como um raio de sol que aquece o mundo.\nQue as palavras que pronunciamos sejam suaves, cheias de verdade e bondade.\nQue as ações nossas sejam feitas com intenção pura, sem apego nem aversão.\n\nOferecemos todo o mérito de nossas práticas ao bem-estar de todos os seres.\nQue a felicidade que cultivamos se torne fonte de alegria para quem sofre.\nQue a paz que nasce dentro de nós se irradie para cada canto da existência.\n\nPedimos que a energia da nossa prática alcance aqueles que ainda caminham na escuridão.\nQue eles encontrem força, clareza e libertação.\nQue a sabedoria do Dharma se abra como uma flor, revelando o caminho da libertação.\n\nQue a gratidão que sentimos por cada oportunidade de prática se transforme em benefício universal.\nQue a nossa dedicação seja um farol que guia, sem distinção, todos os seres rumo à iluminação.\n\nAssim, com humildade e esperança, dedicamos todo o mérito ao despertar de todos.\nQue assim seja."
   },
   {
     "tradition": "livre",
@@ -221,15 +221,15 @@
     "slug": "respiracao-4-7-8",
     "title": "Respiração 4-7-8",
     "reviewed": false,
-    "source": "",
-    "body": ""
+    "source": "Roteiro guiado escrito com IA (Groq), aguardando revisão",
+    "body": "Encontre um lugar tranquilo onde você possa sentar ou deitar confortavelmente.\n\nFeche os olhos suavemente.\n\nColoque a ponta da língua levemente tocando o céu da boca, logo atrás dos dentes superiores.\n\nRespire fundo pelo nariz, contando lentamente até quatro.\n\nSegure a respiração, mantendo a contagem até sete.\n\nExpire completamente pela boca, soltando o ar de forma suave, contando até oito.\n\nSinta o ar sair, liberando tensão.\n\nRepita esse ciclo mais três vezes, mantendo o ritmo calmo.\n\nAo terminar a quarta expiração, permaneça em silêncio por alguns instantes, sentindo o corpo relaxado.\n\nPermaneça atento à sensação de paz que se instala.\n\nQuando se sentir pronto, abra os olhos devagar, trazendo a serenidade de volta ao seu dia.\n\nLeve consigo a lembrança de que a respiração pode ser um caminho simples para a calma interior a qualquer momento."
   },
   {
     "tradition": "livre",
     "slot": 1,
     "slug": "oracao-da-serenidade",
     "title": "Oração da serenidade",
-    "reviewed": false,
+    "reviewed": true,
     "source": "Oração da Serenidade (Reinhold Niebuhr), tradução corrente no Brasil",
     "body": "Concedei-me serenidade para aceitar as coisas que não posso mudar, coragem para mudar as que posso, e sabedoria para distinguir umas das outras."
   },
@@ -239,8 +239,8 @@
     "slug": "escaneamento-corporal",
     "title": "Escaneamento corporal",
     "reviewed": false,
-    "source": "",
-    "body": ""
+    "source": "Roteiro guiado escrito com IA (Groq), aguardando revisão",
+    "body": "Respire fundo, sente o ar entrando e saindo.\n\nFeche os olhos suavemente.\n\nTraga a atenção para a ponta dos pés.\n\nSinta o contato com o chão, a sensação de firmeza.\n\nDeixe a respiração percorrer lentamente os tornozelos, subindo pelas pernas.\n\nObserve qualquer tensão, qualquer calor ou frio.\n\nPermita que a energia flua, relaxando cada músculo à medida que sobe.\n\nChegue até os joelhos, sinta o peso do corpo, libere o aperto.\n\nContinue a subir, passando pelos quadris, sentindo a respiração expandir o abdômen.\n\nSe houver desconforto, apenas reconheça, sem julgamento, e siga adiante.\n\nAgora, traga a atenção ao peito.\n\nSinta o coração batendo, o ritmo da vida.\n\nInspire paz, expire qualquer preocupação.\n\nSuba para os ombros, deixe que eles se afrouxem, caindo suavemente.\n\nPermita que os braços relaxem, até as mãos e dedos.\n\nSinta a energia percorrendo o interior dos braços, trazendo leveza.\n\nVolte ao pescoço, solte a rigidez, abra a garganta.\n\nLeve a atenção ao rosto, relaxando a testa, os olhos, a boca.\n\nSinta a mente se aquietar, como um lago calmo.\n\nPor fim, traga a consciência para todo o corpo, como um único campo de luz.\n\nAgradeça a si mesmo por este momento de presença.\n\nRespire fundo mais três vezes, abrindo os olhos lentamente quando se sentir pronto."
   },
   {
     "tradition": "livre",
@@ -248,7 +248,7 @@
     "slug": "carta-de-gratidao",
     "title": "Carta de gratidão",
     "reviewed": false,
-    "source": "",
-    "body": ""
+    "source": "Roteiro guiado escrito com IA (Groq), aguardando revisão",
+    "body": "Respire fundo e sinta o ar entrando e saindo.\n\nFeche os olhos, se puder, e deixe a atenção suavizar.\n\nImagine um lugar onde você se sente seguro, acolhido.\n\nTraga à memória alguém, algo ou uma situação que trouxe alegria ao seu coração.\n\nPermita que a gratidão floresça dentro de você, como uma luz quente.\n\nAgora, comece a escrever mentalmente a sua carta.\n\nComece com o nome de quem você quer agradecer, ou simplesmente: querida vida.\n\nExpresse, em suas próprias palavras, o que você agradece.\n\nFale sobre o momento específico que lhe trouxe bem-estar.\n\nReconheça o apoio, o aprendizado, a oportunidade que recebeu.\n\nSe quiser, inclua um agradecimento por sua própria força, pela coragem que mostrou.\n\nSinta o peso das palavras suavizar, como se elas fossem entregues ao vento.\n\nFaça uma pausa, respire, sinta a gratidão se expandir.\n\nConclua a carta com uma despedida carinhosa, do seu jeito.\n\nLeia a carta em voz alta, se sentir confortável, ou apenas mantenha-a em silêncio no coração.\n\nPermita que o sentimento de gratidão permaneça, como um abraço interno.\n\nQuando estiver pronto, abra os olhos lentamente, trazendo essa energia para o resto do seu dia."
   }
 ]
