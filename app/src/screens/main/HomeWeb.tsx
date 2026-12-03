@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
 import { Link, router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { AudioProgress, formatTime, usePrayerAudio } from '../../components/AudioPlayer';
 import { Button } from '../../components/Button';
 import { Dunes } from '../../components/Dunes';
 import { SearchBox } from '../../components/SearchBox';
@@ -17,6 +18,7 @@ import {
   useIntentionMutations,
   useIntentions,
   usePlanProgress,
+  usePrayers,
   useReminders,
   useSaved,
   useToggleSaved,
@@ -68,12 +70,7 @@ export function HomeWeb() {
             <Text style={styles.momentTitle}>{currentPrayer(rel).name}</Text>
             <Text style={styles.momentSub}>{rel.sub}</Text>
           </View>
-          <Pressable style={styles.audioRow} onPress={() => toast('O áudio guiado chega em breve.')}>
-            <View style={styles.play}>
-              <Ionicons name="play" size={18} color={colors.navy} style={{ marginLeft: 2 }} />
-            </View>
-            <Text style={styles.audioText}>Áudio guiado · 6 min</Text>
-          </Pressable>
+          <MomentAudio name={currentPrayer(rel).name} />
         </HighlightCard>
       </View>
 
@@ -352,3 +349,33 @@ const styles = StyleSheet.create({
   footer: { marginTop: 'auto', paddingTop: 14, borderTopWidth: 1, borderTopColor: colors.divider },
   footerText: { ...type.meta, color: colors.text },
 });
+
+/** Áudio da oração do momento (gerada pela rotina diária). */
+function MomentAudio({ name }: { name: string }) {
+  const toast = useToast();
+  const prayers = usePrayers();
+  const audio = usePrayerAudio();
+  const prayer = prayers.data?.daily.find((p) => p.title === name);
+  const url = prayer?.audio_url;
+  const playing = audio.isPlaying(url);
+
+  return (
+    <Pressable
+      style={styles.audioRow}
+      accessibilityRole="button"
+      accessibilityLabel={playing ? 'Pausar áudio guiado' : 'Ouvir áudio guiado'}
+      onPress={() => (url ? audio.toggle(url) : toast(prayers.isLoading ? 'Carregando…' : 'O áudio de hoje ainda está sendo preparado.'))}
+    >
+      <View style={styles.play}>
+        <Ionicons name={playing ? 'pause' : 'play'} size={18} color={colors.navy} style={playing ? undefined : { marginLeft: 2 }} />
+      </View>
+      {audio.isActive(url) ? (
+        <AudioProgress status={audio.status} fallbackDuration={prayer?.duration_s} dark />
+      ) : (
+        <Text style={styles.audioText}>
+          {prayer?.duration_s ? `Áudio guiado · ${formatTime(prayer.duration_s)}` : 'Áudio guiado'}
+        </Text>
+      )}
+    </Pressable>
+  );
+}

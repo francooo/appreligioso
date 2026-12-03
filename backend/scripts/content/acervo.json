@@ -1,0 +1,254 @@
+[
+  {
+    "tradition": "catolica",
+    "slot": 0,
+    "slug": "pai-nosso",
+    "title": "Pai-Nosso",
+    "reviewed": false,
+    "source": "Texto litúrgico em uso no Brasil (CNBB)",
+    "body": "Pai nosso, que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade, assim na terra como no céu.\nO pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal.\nAmém."
+  },
+  {
+    "tradition": "catolica",
+    "slot": 1,
+    "slug": "ave-maria",
+    "title": "Ave-Maria",
+    "reviewed": false,
+    "source": "Oração tradicional católica",
+    "body": "Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus.\nSanta Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora de nossa morte.\nAmém."
+  },
+  {
+    "tradition": "catolica",
+    "slot": 2,
+    "slug": "santo-terco",
+    "title": "Santo Terço",
+    "reviewed": false,
+    "source": "",
+    "body": ""
+  },
+  {
+    "tradition": "catolica",
+    "slot": 3,
+    "slug": "salve-rainha",
+    "title": "Salve Rainha",
+    "reviewed": false,
+    "source": "Oração tradicional católica",
+    "body": "Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve!\nA vós bradamos, os degredados filhos de Eva; a vós suspiramos, gemendo e chorando neste vale de lágrimas.\nEia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei; e depois deste desterro, mostrai-nos Jesus, bendito fruto do vosso ventre.\nÓ clemente, ó piedosa, ó doce sempre Virgem Maria.\nRogai por nós, santa Mãe de Deus, para que sejamos dignos das promessas de Cristo.\nAmém."
+  },
+  {
+    "tradition": "evangelica",
+    "slot": 0,
+    "slug": "pai-nosso",
+    "title": "Pai-Nosso",
+    "reviewed": false,
+    "source": "",
+    "body": ""
+  },
+  {
+    "tradition": "evangelica",
+    "slot": 1,
+    "slug": "salmo-91",
+    "title": "Salmo 91",
+    "reviewed": false,
+    "source": "",
+    "body": ""
+  },
+  {
+    "tradition": "evangelica",
+    "slot": 2,
+    "slug": "oracao-de-gratidao",
+    "title": "Oração de gratidão",
+    "reviewed": false,
+    "source": "",
+    "body": ""
+  },
+  {
+    "tradition": "evangelica",
+    "slot": 3,
+    "slug": "oracao-pela-familia",
+    "title": "Oração pela família",
+    "reviewed": false,
+    "source": "",
+    "body": ""
+  },
+  {
+    "tradition": "espirita",
+    "slot": 0,
+    "slug": "prece-de-caritas",
+    "title": "Prece de Cáritas",
+    "reviewed": false,
+    "source": "",
+    "body": ""
+  },
+  {
+    "tradition": "espirita",
+    "slot": 1,
+    "slug": "pai-nosso",
+    "title": "Pai-Nosso",
+    "reviewed": false,
+    "source": "Oração do Senhor (Mateus 6:9-13), forma tradicional",
+    "body": "Pai nosso, que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade, assim na terra como no céu.\nO pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal.\nAmém."
+  },
+  {
+    "tradition": "espirita",
+    "slot": 2,
+    "slug": "prece-pelos-enfermos",
+    "title": "Prece pelos enfermos",
+    "reviewed": false,
+    "source": "",
+    "body": ""
+  },
+  {
+    "tradition": "espirita",
+    "slot": 3,
+    "slug": "prece-de-agradecimento",
+    "title": "Prece de agradecimento",
+    "reviewed": false,
+    "source": "",
+    "body": ""
+  },
+  {
+    "tradition": "judaica",
+    "slot": 0,
+    "slug": "shema",
+    "title": "Shemá",
+    "reviewed": false,
+    "source": "",
+    "body": ""
+  },
+  {
+    "tradition": "judaica",
+    "slot": 1,
+    "slug": "amida",
+    "title": "Amidá",
+    "reviewed": false,
+    "source": "",
+    "body": ""
+  },
+  {
+    "tradition": "judaica",
+    "slot": 2,
+    "slug": "mode-ani",
+    "title": "Modé Ani",
+    "reviewed": false,
+    "source": "",
+    "body": ""
+  },
+  {
+    "tradition": "judaica",
+    "slot": 3,
+    "slug": "birkat-hamazon",
+    "title": "Birkat Hamazon",
+    "reviewed": false,
+    "source": "",
+    "body": ""
+  },
+  {
+    "tradition": "islamica",
+    "slot": 0,
+    "slug": "al-fatiha",
+    "title": "Al-Fátiha",
+    "reviewed": false,
+    "source": "",
+    "body": ""
+  },
+  {
+    "tradition": "islamica",
+    "slot": 1,
+    "slug": "ayat-al-kursi",
+    "title": "Áyat al-Kursi",
+    "reviewed": false,
+    "source": "",
+    "body": ""
+  },
+  {
+    "tradition": "islamica",
+    "slot": 2,
+    "slug": "dua-da-manha",
+    "title": "Duá da manhã",
+    "reviewed": false,
+    "source": "",
+    "body": ""
+  },
+  {
+    "tradition": "islamica",
+    "slot": 3,
+    "slug": "dua-antes-de-dormir",
+    "title": "Duá antes de dormir",
+    "reviewed": false,
+    "source": "",
+    "body": ""
+  },
+  {
+    "tradition": "budista",
+    "slot": 0,
+    "slug": "refugio-nas-tres-joias",
+    "title": "Refúgio nas Três Joias",
+    "reviewed": false,
+    "source": "",
+    "body": ""
+  },
+  {
+    "tradition": "budista",
+    "slot": 1,
+    "slug": "metta-sutta",
+    "title": "Metta Sutta",
+    "reviewed": false,
+    "source": "",
+    "body": ""
+  },
+  {
+    "tradition": "budista",
+    "slot": 2,
+    "slug": "os-cinco-preceitos",
+    "title": "Os Cinco Preceitos",
+    "reviewed": false,
+    "source": "",
+    "body": ""
+  },
+  {
+    "tradition": "budista",
+    "slot": 3,
+    "slug": "dedicacao-de-merito",
+    "title": "Dedicação de mérito",
+    "reviewed": false,
+    "source": "",
+    "body": ""
+  },
+  {
+    "tradition": "livre",
+    "slot": 0,
+    "slug": "respiracao-4-7-8",
+    "title": "Respiração 4-7-8",
+    "reviewed": false,
+    "source": "",
+    "body": ""
+  },
+  {
+    "tradition": "livre",
+    "slot": 1,
+    "slug": "oracao-da-serenidade",
+    "title": "Oração da serenidade",
+    "reviewed": false,
+    "source": "Oração da Serenidade (Reinhold Niebuhr), tradução corrente no Brasil",
+    "body": "Concedei-me serenidade para aceitar as coisas que não posso mudar, coragem para mudar as que posso, e sabedoria para distinguir umas das outras."
+  },
+  {
+    "tradition": "livre",
+    "slot": 2,
+    "slug": "escaneamento-corporal",
+    "title": "Escaneamento corporal",
+    "reviewed": false,
+    "source": "",
+    "body": ""
+  },
+  {
+    "tradition": "livre",
+    "slot": 3,
+    "slug": "carta-de-gratidao",
+    "title": "Carta de gratidão",
+    "reviewed": false,
+    "source": "",
+    "body": ""
+  }
+]

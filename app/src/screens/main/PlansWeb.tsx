@@ -69,7 +69,7 @@ export function PlansWeb() {
 
       {current ? (
         <Card style={[styles.current, narrow && styles.currentNarrow]}>
-          <PlanCover style={[styles.currentCover, narrow && styles.currentCoverNarrow]} />
+          <PlanCover planKey={current.plan_key} style={[styles.currentCover, narrow && styles.currentCoverNarrow]} />
           <View style={{ flex: 1, gap: 8 }}>
             <Eyebrow>Em andamento</Eyebrow>
             <Text style={styles.currentTitle}>{current.plan_title}</Text>
@@ -80,7 +80,7 @@ export function PlansWeb() {
         </Card>
       ) : (
         <Card style={[styles.current, narrow && styles.currentNarrow]}>
-          <PlanCover style={[styles.currentCover, narrow && styles.currentCoverNarrow]} />
+          <PlanCover planKey={plans[0]?.key} style={[styles.currentCover, narrow && styles.currentCoverNarrow]} />
           <View style={{ flex: 1, gap: 8 }}>
             <Eyebrow>Em andamento</Eyebrow>
             <Text style={styles.currentTitle}>Nenhum plano em andamento</Text>
@@ -104,7 +104,7 @@ export function PlansWeb() {
             return (
               <View key={plan.key} style={{ width: `${100 / columns}%`, padding: 10 }}>
                 <Card padded={false} style={styles.planCard}>
-                  <PlanCover style={styles.planCover} />
+                  <PlanCover planKey={plan.key} style={styles.planCover} />
                   <View style={styles.planBody}>
                     <Text style={styles.planTitle}>{plan.title}</Text>
                     <View style={styles.planFoot}>

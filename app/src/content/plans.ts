@@ -51,3 +51,14 @@ export function matchesFilter(plan: Plan, filter: PlanFilter) {
   if (filter === 'iniciantes') return plan.total <= 31;
   return true;
 }
+
+const API_URL = process.env.EXPO_PUBLIC_API_URL ?? '';
+
+/**
+ * Capa do plano gerada por IA (backend/scripts/content/covers.ts), servida pela Vercel em
+ * /covers/<tradição>/<n>.webp. Só para planos da tradição ("catolica:plano:2"); senão null.
+ */
+export function coverUrl(planKey: string) {
+  const m = /^([a-z]+):plano:(\d+)$/.exec(planKey);
+  return m ? `${API_URL}/covers/${m[1]}/${m[2]}.webp` : null;
+}

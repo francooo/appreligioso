@@ -1,0 +1,6 @@
+# Voz das orações (Kokoro-82M, pt-BR). PyTorch só de CPU: bem menor e basta para o GitHub Actions.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+kokoro>=0.9
+soundfile
+numpy

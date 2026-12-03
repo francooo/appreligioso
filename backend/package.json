@@ -8,7 +8,11 @@
     "db:check": "tsx scripts/check-db.ts",
     "db:migrate": "tsx scripts/migrate.ts",
     "temples:download": "tsx scripts/temples/download.ts",
-    "temples:import": "node --max-old-space-size=6144 --import tsx scripts/temples/import.ts"
+    "temples:import": "node --max-old-space-size=6144 --import tsx scripts/temples/import.ts",
+    "content:covers": "tsx scripts/content/covers.ts",
+    "content:daily": "tsx scripts/content/daily.ts",
+    "content:library": "tsx scripts/content/library.ts",
+    "content:publish": "tsx scripts/content/publish.ts"
   },
   "keywords": [],
   "author": "",
@@ -22,6 +26,8 @@
   "devDependencies": {
     "@types/node": "^26.6.5",
     "@types/yauzl": "^3.4.0",
+    "@vercel/blob": "^2.9.0",
+    "sharp": "^0.35.6",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "yauzl": "^3.4.0"

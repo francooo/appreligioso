@@ -1,11 +1,14 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { AudioProgress, usePrayerAudio } from '../../components/AudioPlayer';
 import { Button } from '../../components/Button';
 import { useToast } from '../../components/Toast';
 import { Card, Divider, Eyebrow, HighlightCard, PageHeader } from '../../components/ui';
+import type { Prayer } from '../../lib/api';
 import { currentPrayer } from '../../lib/format';
 import {
+  usePrayers,
   useReminderMutations,
   useReminders,
   useSaved,
@@ -32,6 +35,20 @@ export function PrayersWeb() {
   const narrow = width < 700;
 
   const [reading, setReading] = useState<string | null>(null);
+  const prayers = usePrayers();
+  const audio = usePrayerAudio();
+
+  // Oração gerada (do dia ou do acervo) pelo nome mostrado na tela.
+  const byTitle = new Map<string, Prayer>();
+  for (const p of [...(prayers.data?.library ?? []), ...(prayers.data?.daily ?? [])]) byTitle.set(p.title, p);
+  const nowPrayer = byTitle.get(now.name);
+  const readingPrayer = reading ? byTitle.get(reading) : undefined;
+
+  function listen(name: string) {
+    const p = byTitle.get(name);
+    if (p?.audio_url) return audio.toggle(p.audio_url);
+    toast(prayers.isLoading ? 'Carregando as orações…' : 'O áudio desta oração ainda não está disponível.');
+  }
 
   const reminderFor = (time: string, label: string) =>
     reminders.data?.find((r) => r.enabled && r.time === time && r.label === label);
@@ -49,6 +66,11 @@ export function PrayersWeb() {
           <Eyebrow style={{ color: colors.goldLight }}>{`Agora · ${now.period}`}</Eyebrow>
           <Text style={styles.heroTitle}>{now.name}</Text>
           <Text style={styles.heroSub}>{rel.sub}</Text>
+          {audio.isActive(nowPrayer?.audio_url) && (
+            <View style={{ marginTop: 10, maxWidth: 420 }}>
+              <AudioProgress status={audio.status} fallbackDuration={nowPrayer?.duration_s} dark />
+            </View>
+          )}
         </View>
         <View style={styles.heroActions}>
           <Pressable style={styles.ghost} onPress={() => setReading(now.name)} accessibilityRole="button">
@@ -56,11 +78,15 @@ export function PrayersWeb() {
           </Pressable>
           <Pressable
             style={styles.play}
-            onPress={() => toast('O áudio guiado chega em breve.')}
+            onPress={() => listen(now.name)}
             accessibilityRole="button"
-            accessibilityLabel="Ouvir"
+            accessibilityLabel={audio.isPlaying(nowPrayer?.audio_url) ? 'Pausar' : 'Ouvir'}
           >
-            <Ionicons name="play" size={22} color={colors.navy} style={{ marginLeft: 3 }} />
+            {audio.isPlaying(nowPrayer?.audio_url) ? (
+              <Ionicons name="pause" size={24} color={colors.navy} />
+            ) : (
+              <Ionicons name="play" size={22} color={colors.navy} style={{ marginLeft: 3 }} />
+            )}
           </Pressable>
         </View>
       </HighlightCard>
@@ -70,7 +96,36 @@ export function PrayersWeb() {
           <View style={{ flex: 1, gap: 6 }}>
             <Eyebrow>Oração</Eyebrow>
             <Text style={styles.readingTitle}>{reading}</Text>
-            <Text style={styles.meta}>O texto completo desta oração chega em breve ao Lumina.</Text>
+            {readingPrayer?.body ? (
+              <Text style={styles.body}>{readingPrayer.body}</Text>
+            ) : (
+              <Text style={styles.meta}>
+                {prayers.isLoading ? 'Carregando…' : 'O texto desta oração ainda está em revisão e chega em breve ao Lumina.'}
+              </Text>
+            )}
+            {readingPrayer?.audio_url && (
+              <View style={styles.readingAudio}>
+                <Pressable
+                  style={styles.playSmall}
+                  onPress={() => audio.toggle(readingPrayer.audio_url!)}
+                  accessibilityRole="button"
+                  accessibilityLabel={audio.isPlaying(readingPrayer.audio_url) ? 'Pausar' : 'Ouvir'}
+                >
+                  <Ionicons
+                    name={audio.isPlaying(readingPrayer.audio_url) ? 'pause' : 'play'}
+                    size={18}
+                    color={colors.navy}
+                    style={audio.isPlaying(readingPrayer.audio_url) ? undefined : { marginLeft: 2 }}
+                  />
+                </Pressable>
+                {audio.isActive(readingPrayer.audio_url) ? (
+                  <AudioProgress status={audio.status} fallbackDuration={readingPrayer.duration_s} />
+                ) : (
+                  <Text style={styles.meta}>Ouvir{readingPrayer.duration_s ? ` · ${Math.max(1, Math.round(readingPrayer.duration_s / 60))} min` : ''}</Text>
+                )}
+              </View>
+            )}
+            {readingPrayer?.kind === 'dia' && <Text style={styles.aiNote}>Oração do dia escrita com IA e narrada por voz sintética.</Text>}
             <Button
               title={savedItem ? 'Salva' : 'Salvar oração'}
               size="sm"
@@ -105,10 +160,10 @@ export function PrayersWeb() {
                 <View key={p.name}>
                   <View style={styles.dayRow}>
                     <Text style={styles.time}>{p.time}</Text>
-                    <View style={{ flex: 1 }}>
+                    <Pressable style={{ flex: 1 }} onPress={() => setReading(p.name)} accessibilityRole="button">
                       <Text style={styles.name}>{p.name}</Text>
                       <Text style={styles.period}>{p.period}</Text>
-                    </View>
+                    </Pressable>
                     {p.now ? (
                       <View style={styles.badge}>
                         <Text style={styles.badgeText}>Agora</Text>
@@ -144,8 +199,8 @@ export function PrayersWeb() {
                 <View style={styles.libRow}>
                   <Text style={styles.libName}>{item}</Text>
                   <View style={styles.libActions}>
-                    <Pressable onPress={() => toast('O áudio chega em breve.')} hitSlop={6}>
-                      <Text style={styles.libLink}>Ouvir</Text>
+                    <Pressable onPress={() => listen(item)} hitSlop={6}>
+                      <Text style={styles.libLink}>{audio.isPlaying(byTitle.get(item)?.audio_url) ? 'Pausar' : 'Ouvir'}</Text>
                     </Pressable>
                     <Pressable onPress={() => setReading(item)} hitSlop={6}>
                       <Text style={styles.libLink}>Ler</Text>
@@ -180,6 +235,10 @@ const styles = StyleSheet.create({
   play: { width: 64, height: 64, borderRadius: 32, backgroundColor: colors.gold, alignItems: 'center', justifyContent: 'center' },
   reading: { flexDirection: 'row', gap: 16, alignItems: 'flex-start', borderColor: colors.goldLight },
   readingTitle: { fontFamily: fonts.serif, fontSize: 22, color: colors.title },
+  body: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 26, color: colors.body, marginTop: 6, maxWidth: 720 },
+  readingAudio: { flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: 14, maxWidth: 460 },
+  playSmall: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.gold, alignItems: 'center', justifyContent: 'center' },
+  aiNote: { ...type.meta, fontSize: 12, color: colors.muted, marginTop: 10 },
   row: { flexDirection: 'row', gap: 20, alignItems: 'flex-start' },
   column: { flexDirection: 'column', alignItems: 'stretch' },
   col: { flex: 1, paddingTop: 26 },

@@ -11,6 +11,7 @@ import { Methods, body, notFound, oneOf, param, text, uuid } from "./resources.j
 //   GET    /api/ai/conversations?kind=   -> { conversations }
 //   GET    /api/ai/conversation?id=      -> { conversation, messages }
 //   DELETE /api/ai/conversation?id=      -> { deleted }
+//   GET    /api/ai/prayers?tradition=    -> { daily, library }  (gerados pela rotina diária)
 
 const KINDS: AiKind[] = ["chat", "palavra", "oracao", "diario"];
 const HISTORY = 20;
@@ -146,6 +147,26 @@ const ACTIONS: Record<string, Methods> = {
       return rows.length ? { deleted: true } : notFound();
     },
   },
+
+  // Orações geradas pela rotina diária (GitHub Actions) e acervo fixo. Não conta no limite da IA.
+  prayers: {
+    GET: async ({ user, request }) => {
+      const tradition = oneOf(param(request, "tradition") ?? user.tradition ?? "catolica", "Tradição", TRADITIONS);
+      // Último dia gerado até hoje (se a rotina de hoje ainda não rodou, mostra a de ontem).
+      const daily = await sql`
+        SELECT id, kind, slot, slug, day, title, body, audio_url, duration_s FROM prayers
+        WHERE tradition = ${tradition} AND kind = 'dia'
+          AND day = (SELECT max(day) FROM prayers WHERE tradition = ${tradition} AND kind = 'dia'
+                     AND day <= (now() AT TIME ZONE 'America/Sao_Paulo')::date)
+        ORDER BY slot`;
+      const library = await sql`
+        SELECT id, kind, slot, slug, day, title, body, audio_url, duration_s FROM prayers
+        WHERE tradition = ${tradition} AND kind = 'acervo' ORDER BY slot, title`;
+      return { daily, library };
+    },
+  },
 };
+
+const TRADITIONS = ["catolica", "evangelica", "espirita", "judaica", "islamica", "budista", "livre"];
 
 export const AI_ACTIONS = ACTIONS;

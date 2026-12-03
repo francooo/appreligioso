@@ -7,6 +7,8 @@ const TIMEOUT_MS = 25_000;
 
 export type ChatMessage = { role: "system" | "user" | "assistant"; content: string };
 export type AiKind = "chat" | "palavra" | "oracao" | "diario";
+/** Tipos de texto que só a rotina diária gera (scripts/content), fora das conversas do usuário. */
+export type PromptKind = AiKind | "oracao_dia";
 
 const TRADITION_LABELS: Record<string, string> = {
   catolica: "católica",
@@ -18,7 +20,7 @@ const TRADITION_LABELS: Record<string, string> = {
   livre: "espiritualidade livre, sem religião específica",
 };
 
-const TASKS: Record<AiKind, string> = {
+const TASKS: Record<PromptKind, string> = {
   chat:
     "Você conversa como um guia espiritual: escuta, acolhe e responde com sabedoria da tradição, citando textos sagrados quando fizer sentido. Respostas curtas (até 3 parágrafos), a não ser que pedam mais.",
   palavra:
@@ -27,9 +29,11 @@ const TASKS: Record<AiKind, string> = {
     "Escreva uma oração pessoal, em primeira pessoa, a partir da intenção da pessoa, no estilo de oração da tradição. Até 2 parágrafos. Responda só com a oração.",
   diario:
     "A pessoa registrou motivos de gratidão no diário. Escreva um comentário curto e acolhedor (até 1 parágrafo), valorizando o que ela escreveu e ligando a um ensinamento da tradição.",
+  oracao_dia:
+    "Escreva a oração indicada para ser ouvida em áudio por qualquer pessoa da tradição: em primeira pessoa do plural ou do singular, frases curtas e fáceis de ouvir, de 120 a 180 palavras, sem citações com número de versículo. Use só palavras em português e o alfabeto latino: termos da tradição apenas se forem bem conhecidos no Brasil (como Amém, Shalom, Torá, Allah) e nunca palavras inventadas ou escritas em hebraico ou árabe. Responda só com o texto da oração, sem título.",
 };
 
-export function systemPrompt(tradition: string | null, kind: AiKind) {
+export function systemPrompt(tradition: string | null, kind: PromptKind) {
   const label = TRADITION_LABELS[tradition ?? ""] ?? TRADITION_LABELS.catolica;
   return [
     "Você é o assistente do Lumina, um app de oração e vida espiritual.",

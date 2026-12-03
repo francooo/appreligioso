@@ -10,6 +10,7 @@ import {
   Intention,
   JournalEntry,
   Preferences,
+  Prayer,
   Progress,
   Reminder,
   SavedItem,
@@ -397,5 +398,19 @@ export function useTempleBounds(uf: string | null, city: number | null) {
       api<{ bounds: [number, number, number, number] | null }>(`/api/temples/bounds?${templeQuery({ uf, city })}`),
     select: (d) => d.bounds,
     staleTime: Infinity,
+  });
+}
+
+/**
+ * Orações do dia (geradas toda manhã pela rotina do GitHub Actions) e acervo da tradição.
+ * Se a rotina de hoje ainda não rodou, o servidor devolve as de ontem.
+ */
+export function usePrayers() {
+  const api = useApi();
+  const trad = useTraditionKey();
+  return useQuery({
+    queryKey: ['prayers', trad],
+    queryFn: () => api<{ daily: Prayer[]; library: Prayer[] }>(`/api/ai/prayers?tradition=${trad}`),
+    staleTime: 30 * 60 * 1000,
   });
 }

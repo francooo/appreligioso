@@ -86,6 +86,18 @@ export type TempleState = { uf: string; name: string; count: number };
 export type TempleCity = { code: number; name: string; count: number };
 
 export type AiKind = 'chat' | 'palavra' | 'oracao' | 'diario';
+/** Oração gerada pela rotina diária (texto da IA + áudio) ou do acervo fixo (texto tradicional). */
+export type Prayer = {
+  id: number;
+  kind: 'dia' | 'acervo';
+  slot: number;
+  slug: string;
+  day: string;
+  title: string;
+  body: string;
+  audio_url: string | null;
+  duration_s: number | null;
+};
 export type AiConversation = { id: string; kind: AiKind; title: string; created_at: string; updated_at: string };
 export type AiMessage = { id: string; role: 'user' | 'assistant'; content: string; created_at: string };
 export type AiReply = { conversation: AiConversation; reply: string };
