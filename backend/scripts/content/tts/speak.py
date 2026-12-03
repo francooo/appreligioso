@@ -26,6 +26,7 @@ def to_numpy(audio):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")  # acentos no log também no Windows
     parser = argparse.ArgumentParser()
     parser.add_argument("file")
     parser.add_argument("--voice", default="pf_dora")  # pf_dora (feminina), pm_alex, pm_santa (masculinas)
