@@ -18,6 +18,7 @@ let audios = 0;
 
 for (const it of items) {
   if (!it.body?.trim()) continue;
+  if (it.mp3 && !it.mediaKey) throw new Error(`Item sem mediaKey (${it.tradition} · ${it.title}): gere o JSON de novo.`);
   const audio = it.mp3 ? await putMedia(it.mediaKey, await readFile(it.mp3), "audio/mpeg") : null;
   if (audio) audios++;
   await sql`
