@@ -9,18 +9,19 @@ import { mediaKeys, putMedia } from "../../lib/media.js";
 // Roda uma vez (e de novo só para plano novo): capas que já existem são puladas.
 //   npm run content:covers            -> gera as que faltam
 //   npm run content:covers -- --force -> refaz todas
+//   npm run content:covers -- --redo=catolica/2,livre/0 -> refaz só essas
 
 const MODEL = "@cf/black-forest-labs/flux-1-schnell";
 const WIDTH = 640;
 const HEIGHT = 400;
 
 const STYLE =
-  "soft minimalist editorial illustration, warm sand and cream background, muted gold and deep navy blue accents, gentle morning light, calm and serene, flat shapes with subtle paper texture, plenty of empty space, no text, no letters, no words, no logos, no watermark";
+  "soft minimalist editorial illustration, warm sand and cream background, muted gold and deep navy blue accents, gentle morning light, calm and serene, flat shapes with subtle paper texture, plenty of empty space, no text, no letters, no words, no writing, no books, no pages, no logos, no watermark";
 
 // Tradições sem imagens figurativas de pessoas ou do sagrado.
 const NO_FIGURES: Record<string, string> = {
-  islamica: "Islamic tradition: no people, no faces, no animals; use geometric patterns, lanterns, arches, desert, calligraphy-free ornaments.",
-  judaica: "Jewish tradition: no depiction of God, no faces; use objects and landscapes such as scrolls, menorah, olive trees, Jerusalem stone.",
+  islamica: "Islamic tradition: no people, no faces, no animals; use geometric patterns, lanterns, arches, desert, ornaments without calligraphy.",
+  judaica: "Jewish tradition: no depiction of God, no faces; use objects and landscapes such as a menorah, Shabbat candles, olive trees, Jerusalem stone.",
   budista: "Buddhist tradition: no faces; prefer nature, lotus, temples, stones, mist.",
 };
 
@@ -32,7 +33,9 @@ async function describe(tradition: string, title: string) {
         content: [
           "You write prompts for an image model. Reply with ONE line in English, at most 45 words, describing a single symbolic scene for the cover of a reading plan in a prayer app.",
           "Be respectful of the religious tradition. Do not show faces close up. Never ask for text in the image.",
+          "The image model draws garbled letters on any surface with writing: never include books (open or closed), pages, parchments, scrolls, signs, banners or labels. Use landscapes, light, plants, candles, lanterns and simple symbolic objects instead.",
           NO_FIGURES[tradition] ?? "",
+          "Do not mention the plan title, book names or any proper name in the description: the image model would write them in the picture. Describe only what is seen.",
           "Reply only with the scene description.",
         ].join("\n"),
       },
@@ -58,6 +61,8 @@ async function draw(prompt: string) {
 
 const force = process.argv.includes("--force");
 const only = process.argv.find((a) => a.startsWith("--tradition="))?.split("=")[1];
+// --redo=catolica/2,islamica/0 -> refaz só essas capas (as demais ficam como estão)
+const redo = new Set(process.argv.find((a) => a.startsWith("--redo="))?.split("=")[1].split(",") ?? []);
 let made = 0;
 let skipped = 0;
 const existing = await mediaKeys("covers/");
@@ -66,7 +71,8 @@ for (const trad of TRADITION_KEYS) {
   if (only && trad !== only) continue;
   for (const [i, [title]] of TRADITIONS[trad].plans.entries()) {
     const key = `covers/${trad}/${i}.webp`;
-    if (existing.has(key) && !force) {
+    if (redo.size && !redo.has(`${trad}/${i}`)) continue;
+    if (existing.has(key) && !force && !redo.size) {
       skipped++;
       continue;
     }
