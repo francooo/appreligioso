@@ -47,7 +47,7 @@ for (const trad of TRADITION_KEYS) {
       day,
       title: name,
       body: clean,
-      blobPath: `oracoes/dia/${day}/${trad}/${slot}.mp3`,
+      mediaKey: `oracoes/dia/${day}/${trad}/${slot}.mp3`,
     });
     console.log(`${trad} · ${name}: ${clean.split(/\s+/).length} palavras`);
   }

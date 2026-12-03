@@ -55,10 +55,10 @@ export function matchesFilter(plan: Plan, filter: PlanFilter) {
 const API_URL = process.env.EXPO_PUBLIC_API_URL ?? '';
 
 /**
- * Capa do plano gerada por IA (backend/scripts/content/covers.ts), servida pela Vercel em
- * /covers/<tradição>/<n>.webp. Só para planos da tradição ("catolica:plano:2"); senão null.
+ * Capa do plano gerada por IA (backend/scripts/content/covers.ts), guardada no Neon e servida
+ * por /api/media. Só para planos da tradição ("catolica:plano:2"); senão null.
  */
 export function coverUrl(planKey: string) {
   const m = /^([a-z]+):plano:(\d+)$/.exec(planKey);
-  return m ? `${API_URL}/covers/${m[1]}/${m[2]}.webp` : null;
+  return m ? `${API_URL}/api/media?key=${encodeURIComponent(`covers/${m[1]}/${m[2]}.webp`)}` : null;
 }

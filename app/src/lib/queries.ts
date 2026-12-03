@@ -32,6 +32,7 @@ function useApi() {
   return <T,>(path: string, init?: RequestInit) => request<T>(path, { ...init, token });
 }
 
+const API_BASE = process.env.EXPO_PUBLIC_API_URL ?? '';
 const json = (method: string, body: unknown): RequestInit => ({ method, body: JSON.stringify(body) });
 
 /** Tradição de fé do usuário (Católica por padrão) com todo o conteúdo dela. */
@@ -411,6 +412,11 @@ export function usePrayers() {
   return useQuery({
     queryKey: ['prayers', trad],
     queryFn: () => api<{ daily: Prayer[]; library: Prayer[] }>(`/api/ai/prayers?tradition=${trad}`),
+    // O servidor manda o caminho do áudio (/api/media?key=...): completa com o endereço da API.
+    select: (d) => {
+      const abs = (p: Prayer) => ({ ...p, audio_url: p.audio_url?.startsWith('/') ? `${API_BASE}${p.audio_url}` : p.audio_url });
+      return { daily: d.daily.map(abs), library: d.library.map(abs) };
+    },
     staleTime: 30 * 60 * 1000,
   });
 }

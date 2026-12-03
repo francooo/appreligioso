@@ -23,7 +23,7 @@ const items: SpeechItem[] = ready.map((e) => {
     day: "2000-01-01",
     title: e.title,
     body: e.body.trim(),
-    blobPath: `oracoes/acervo/${e.tradition}/${e.slug}-${hash}.mp3`,
+    mediaKey: `oracoes/acervo/${e.tradition}/${e.slug}-${hash}.mp3`,
   };
 });
 

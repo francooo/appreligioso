@@ -1,12 +1,11 @@
 // config.js primeiro: carrega o .env antes de lib/groq -> lib/auth -> lib/db.
-import { COVERS_DIR, TRADITIONS, TRADITION_KEYS, requireEnv, withRetry } from "./config.js";
-import { existsSync } from "node:fs";
-import { mkdir, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { TRADITIONS, TRADITION_KEYS, requireEnv, withRetry } from "./config.js";
 import sharp from "sharp";
 import { groqChat } from "../../lib/groq.js";
+import { mediaKeys, putMedia } from "../../lib/media.js";
 
 // Capas dos planos de leitura: a Groq descreve a cena e o FLUX (Cloudflare Workers AI) desenha.
+// A capa vai para a tabela media do Neon (covers/<tradição>/<n>.webp), servida por /api/media.
 // Roda uma vez (e de novo só para plano novo): capas que já existem são puladas.
 //   npm run content:covers            -> gera as que faltam
 //   npm run content:covers -- --force -> refaz todas
@@ -61,21 +60,20 @@ const force = process.argv.includes("--force");
 const only = process.argv.find((a) => a.startsWith("--tradition="))?.split("=")[1];
 let made = 0;
 let skipped = 0;
+const existing = await mediaKeys("covers/");
 
 for (const trad of TRADITION_KEYS) {
   if (only && trad !== only) continue;
-  const dir = join(COVERS_DIR, trad);
-  await mkdir(dir, { recursive: true });
   for (const [i, [title]] of TRADITIONS[trad].plans.entries()) {
-    const file = join(dir, `${i}.webp`);
-    if (existsSync(file) && !force) {
+    const key = `covers/${trad}/${i}.webp`;
+    if (existing.has(key) && !force) {
       skipped++;
       continue;
     }
     const prompt = await withRetry(() => describe(trad, title));
     const raw = await draw(prompt);
     const webp = await sharp(raw).resize(WIDTH, HEIGHT, { fit: "cover", position: "attention" }).webp({ quality: 78 }).toBuffer();
-    await writeFile(file, webp);
+    await putMedia(key, webp, "image/webp");
     made++;
     console.log(`${trad}/${i}.webp (${Math.round(webp.length / 1024)} KB) · ${title}\n  ${prompt}`);
   }

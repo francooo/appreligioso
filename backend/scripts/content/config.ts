@@ -9,9 +9,6 @@ export type { TraditionKey };
 
 export const TRADITION_KEYS = Object.keys(TRADITIONS) as TraditionKey[];
 
-/** Capas: servidas pela Vercel como arquivo estático (app/public vai para o build web). */
-export const COVERS_DIR = join(import.meta.dirname, "..", "..", "..", "app", "public", "covers");
-
 /** Arquivos intermediários da geração (JSON de textos e MP3), no .gitignore. */
 export const WORK_DIR = join(import.meta.dirname, "..", "..", "data", "content");
 
@@ -37,8 +34,8 @@ export type SpeechItem = {
   day: string;
   title: string;
   body: string;
-  /** Caminho no Vercel Blob (fixo: o arquivo é sobrescrito, o armazenamento não cresce). */
-  blobPath: string;
+  /** Chave na tabela media do Neon (inclui a data ou o hash: URL nova, sem áudio velho em cache). */
+  mediaKey: string;
   /** Preenchidos pelo speak.py. */
   mp3?: string;
   duration_s?: number;
